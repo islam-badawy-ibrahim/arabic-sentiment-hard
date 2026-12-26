@@ -1,0 +1,102 @@
+{
+  "dataset": {
+    "name": "HARD - Hotel Arabic Reviews Dataset (balanced split)",
+    "source": "https://github.com/elnagara/HARD-Arabic-Dataset",
+    "n_reviews": 105698,
+    "n_train": 84558,
+    "n_test": 21140,
+    "positive_rate": 0.5,
+    "max_reviews": null
+  },
+  "setup": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "features": "word TF-IDF (1,2), min_df=2, max_features=200000, sublinear_tf + char_wb TF-IDF (3,5), min_df=3, max_features=100000, sublinear_tf",
+    "n_features": 300000,
+    "model_selection": "best mean macro F1 over 5-fold CV on the training part"
+  },
+  "cross_validation": {
+    "LinearSVC": {
+      "accuracy": {
+        "mean": 0.9357,
+        "std": 0.001
+      },
+      "precision_macro": {
+        "mean": 0.9358,
+        "std": 0.001
+      },
+      "recall_macro": {
+        "mean": 0.9357,
+        "std": 0.001
+      },
+      "f1_macro": {
+        "mean": 0.9357,
+        "std": 0.001
+      },
+      "seconds": 17.0
+    },
+    "LogisticRegression": {
+      "accuracy": {
+        "mean": 0.9407,
+        "std": 0.0007
+      },
+      "precision_macro": {
+        "mean": 0.9407,
+        "std": 0.0007
+      },
+      "recall_macro": {
+        "mean": 0.9407,
+        "std": 0.0007
+      },
+      "f1_macro": {
+        "mean": 0.9407,
+        "std": 0.0007
+      },
+      "seconds": 37.5
+    },
+    "MultinomialNB": {
+      "accuracy": {
+        "mean": 0.9056,
+        "std": 0.001
+      },
+      "precision_macro": {
+        "mean": 0.9065,
+        "std": 0.001
+      },
+      "recall_macro": {
+        "mean": 0.9056,
+        "std": 0.001
+      },
+      "f1_macro": {
+        "mean": 0.9056,
+        "std": 0.001
+      },
+      "seconds": 1.0
+    }
+  },
+  "best_model": "LogisticRegression",
+  "test": {
+    "model": "LogisticRegression",
+    "n_test": 21140,
+    "accuracy": 0.9413,
+    "precision_macro": 0.9413,
+    "recall_macro": 0.9413,
+    "f1_macro": 0.9413,
+    "confusion_matrix": [
+      [
+        9903,
+        667
+      ],
+      [
+        574,
+        9996
+      ]
+    ]
+  },
+  "timings_seconds": {
+    "load_and_clean_seconds": 2.1,
+    "features_seconds": 24.8,
+    "final_fit_seconds": 9.6
+  }
+}
