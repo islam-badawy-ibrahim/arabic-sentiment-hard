@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# Data and model files are generated, not committed.
+data/hard_balanced.csv
+data/*.zip
+models/*.joblib
+results/test_predictions.csv
